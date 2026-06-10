@@ -889,6 +889,31 @@ class GhidraTools:
         )
 
     @handle_exceptions
+    def replace_data_type(self, c_definition: str) -> dict:
+        from ghidra.app.util.cparser.C import CParser
+        from ghidra.program.model.data import DataTypeConflictHandler
+
+        dtm = self.program.getDataTypeManager()
+        parser = CParser(dtm)
+        parsed_type = parser.parse(c_definition)
+
+
+        with ghidra_transaction(
+            self.program,
+            f"pyghidra-mcp: replace_data_type {parsed_type.name}",
+        ):
+            # Add the new definition
+            dtm.addDataType(
+                parsed_type,
+                DataTypeConflictHandler.REPLACE_HANDLER
+            )
+
+        self.invalidate_decompiler_cache()
+        return {
+            "name": parsed_type.name,
+        }
+
+    @handle_exceptions
     def rename_function(self, name_or_address: str, new_name: str) -> dict:
         from ghidra.program.model.symbol import SourceType
 

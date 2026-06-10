@@ -3,6 +3,7 @@
 /.github
 /.venv
 /dist
+/input
 /.dockerignore
 /.gitattributes
 /.gitignore

@@ -452,6 +452,22 @@ class PyGhidraMcpClient:
         )
         return self._extract_result(result)
 
+    async def replace_data_type(
+        self, binary_name: str, c_definition: str
+    ) -> dict[str, Any]:
+        """Add or replace a data type."""
+        if not self._connected:
+            raise ClientError("Not connected")
+
+        result = await self._session.call_tool(
+            "replace_data_type",
+            {
+                "binary_name": binary_name,
+                "c_definition": c_definition,
+            },
+        )
+        return self._extract_result(result)
+
     async def rename_function(
         self, binary_name: str, function_name_or_address: str, new_name: str
     ) -> dict[str, Any]:

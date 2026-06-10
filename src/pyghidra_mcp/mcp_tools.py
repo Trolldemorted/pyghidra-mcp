@@ -32,6 +32,7 @@ from pyghidra_mcp.models import (
     OpenProgramInfos,
     ProgramInfos,
     RenameResponse,
+    ReplaceDatatypeResponse,
     SaveRequestResult,
     SearchMode,
     StringSearchResults,
@@ -261,6 +262,24 @@ def goto(
     """Navigate the Ghidra GUI CodeBrowser to an address or function."""
     gui_context = _require_gui_context(ctx)
     return GotoResponse(**gui_context.goto(binary_name, target, target_type))
+
+
+@mcp_error_handler
+def replace_data_type(
+    binary_name: str,
+    c_definition: str,
+    ctx: Context,
+) -> ReplaceDatatypeResponse:
+    """Rename a function."""
+    pyghidra_context: MCPContext = ctx.request_context.lifespan_context
+    program_info = pyghidra_context.get_program_info(binary_name)
+    tools = GhidraTools(program_info)
+    result = _run_for_context(
+        pyghidra_context,
+        lambda: tools.replace_data_type(c_definition),
+    )
+    result = cast(dict, result)
+    return ReplaceDatatypeResponse()
 
 
 @mcp_error_handler

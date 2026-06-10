@@ -28,6 +28,7 @@ import click
 from . import __version__
 from .commands import (
     callgraph,
+    data_type,
     decompile,
     delete,
     goto,
@@ -125,6 +126,7 @@ def cli(
 
 
 # Register commands
+cli.add_command(data_type.replace_data_type)
 cli.add_command(decompile.decompile)
 cli.add_command(search.search)
 cli.add_command(list_mod.list_cmd)

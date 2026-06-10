@@ -71,6 +71,10 @@ class GotoResponse(BaseModel):
     success: bool
 
 
+class ReplaceDatatypeResponse(BaseModel):
+    pass
+
+
 class RenameResponse(BaseModel):
     binary_name: str
     address: str
